@@ -1,0 +1,147 @@
+#newProduct-modal-box {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+#newProduct-modal-context {
+  background-color: white;
+  padding: 40px;
+  height: fit-content;
+  width: 400px;
+  border-radius: 10px;
+}
+
+#newProduct-modal-context-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+#newProduct-modal-context-header-h {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+#newProduct-modal-context-header-closeBtn {
+  border: none;
+  background-color: transparent;
+}
+
+.must-star {
+  color: red;
+}
+
+.newProduct-p {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.product-input {
+  width: 100%;
+  border-radius: 5px;
+  height: 40px;
+  border: 1px solid rgba(128, 128, 128, 0.24);
+  box-sizing: border-box;
+  margin-top: 15px;
+  margin-bottom: 20px;
+  padding: 15px;
+  box-sizing: border-box;
+}
+
+#productCategory-input-type {
+  width: 100%;
+  border-radius: 5px;
+  height: 40px;
+  border: 1px solid rgba(128, 128, 128, 0.24);
+  box-sizing: border-box;
+  margin-top: 15px;
+  margin-bottom: 10px;
+  padding-left: 15px;
+  padding-top: 12px;
+  box-sizing: border-box;
+  font-size: 14px;
+  font-weight: 400;
+  display: flex;
+}
+
+#productCategory-input {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-left: 15px;
+}
+
+.productCategory-option {
+  font-size: 14px;
+  height: 25px;
+  line-height: 25px;
+}
+
+.productCategory-option:hover,
+.productCategory-option:focus {
+  cursor: pointer;
+  background-color: rgb(240, 230, 209);
+  height: 25px;
+  border-radius: 5px;
+}
+
+#newProduct-arrow {
+  margin-left: 270px;
+}
+
+#newProduct-inpet-columns {
+  display: flex;
+  gap: 30px;
+}
+
+#addItem-btn {
+  height: 40px;
+  width: 185px;
+  border: none;
+  border-radius: 5px;
+  background-color: black;
+  color: white;
+  margin-left: 215px;
+}
+
+#addItem-btn:hover {
+  cursor: pointer;
+}
+
+@media (max-width: 1024px) {
+  #newProduct-modal-context {
+    width: 90%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  #newProduct-arrow {
+    margin-left: auto;
+    padding-right: 15px;
+  }
+
+  #addItem-btn {
+    display: block;
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  #newProduct-modal-context {
+    padding: 25px;
+  }
+
+  #newProduct-inpet-columns {
+    flex-direction: column;
+    gap: 0;
+  }
+}

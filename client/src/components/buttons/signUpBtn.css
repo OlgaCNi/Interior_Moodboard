@@ -1,0 +1,19 @@
+#signup-btn {
+  display: block;
+  width: 100px;
+  height: 40px;
+  background-color: black;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  text-align: center;
+  line-height: 40px;
+}
+
+#signup-btn:hover {
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+}

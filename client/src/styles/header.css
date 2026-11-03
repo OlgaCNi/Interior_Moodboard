@@ -1,0 +1,21 @@
+#header-box {
+  background-color: rgb(248, 246, 242);
+  padding: 30px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  border-bottom: 1px rgba(128, 128, 128, 0.24) solid;
+  align-items: center;
+}
+
+#header-btns {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  #header-box {
+    padding: 15px;
+  }
+}

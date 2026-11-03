@@ -1,0 +1,153 @@
+#signup-box {
+  background-color: rgb(248, 246, 242);
+  height: 100vh;
+}
+
+.header-p {
+  font-size: 13px;
+  margin-left: 5px;
+  color: black;
+}
+
+#header-p {
+  display: flex;
+  flex-direction: row;
+}
+
+#signup-main {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  height: 600px;
+}
+
+#signup-main-img img {
+  height: 600px;
+  width: 720px;
+}
+
+#signup-main-box {
+  width: 430px;
+  padding: 30px 0 0 140px;
+}
+
+#signup-main-header {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+#signup-main-p {
+  line-height: 25px;
+  margin-bottom: 15px;
+}
+
+.signup-input {
+  height: 40px;
+  width: 100%;
+  border: 1px solid rgba(128, 128, 128, 0.24);
+  border-radius: 5px;
+  margin-top: 10px;
+  margin-bottom: 15px;
+}
+
+.signup-label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+#signup-fullname {
+  background-image: url('../assets/person.svg');
+  background-repeat: no-repeat;
+  background-position: 10px center;
+  padding-left: 40px;
+  box-sizing: border-box;
+}
+
+#signup-email,
+#signup-password {
+  padding-left: 40px;
+  box-sizing: border-box;
+}
+
+#signup-email:-webkit-autofill,
+#signup-email:-webkit-autofill:hover,
+#signup-email:-webkit-autofill:focus,
+#signup-password:-webkit-autofill,
+#signup-password:-webkit-autofill:hover,
+#signup-password:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px white inset !important;
+}
+
+.signup-input-wrapper {
+  position: relative;
+}
+
+.signup-input-icon {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.signup-input-icon2 {
+  position: absolute;
+  top: 50%;
+  right: 15px;
+  transform: translateY(-50%);
+}
+
+#signup-input-p {
+  font-size: 12px;
+  color: grey;
+}
+
+#signup-submit-btn {
+  width: 100%;
+  margin-top: 25px;
+  height: 40px;
+  background-color: black;
+  border: none;
+  border-radius: 5px;
+  color: white;
+}
+
+@media (max-width: 1024px) {
+  #signup-box {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  #signup-main {
+    flex-direction: column;
+    height: auto;
+  }
+
+  #signup-main-img img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+  }
+
+  #signup-main-box {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 30px 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  #signup-main-img {
+    display: none;
+  }
+
+  #signup-main-box {
+    padding: 20px;
+  }
+
+  #signup-main-header {
+    font-size: 32px;
+  }
+}

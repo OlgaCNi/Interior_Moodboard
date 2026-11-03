@@ -1,0 +1,70 @@
+#inspirationPage-grid {
+  display: flex;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.inspirationPage-column {
+  flex: 1;
+  min-width: 0;
+}
+
+.inspirationPage-item {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.inspirationPage-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  cursor: zoom-in;
+}
+
+.inspirationPage-item-delete {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.9);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.inspirationPage-item:hover .inspirationPage-item-delete,
+.inspirationPage-item-delete:focus {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .inspirationPage-item-delete {
+    opacity: 1;
+  }
+}
+
+#inspirationPage-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 16px;
+  border: 2px dashed rgba(128, 128, 128, 0.6);
+  border-radius: 12px;
+  background-color: transparent;
+  font-size: 48px;
+  color: rgba(128, 128, 128, 0.8);
+  cursor: pointer;
+}
+
+#inspirationPage-add:hover {
+  background-color: rgb(240, 230, 209);
+}
+

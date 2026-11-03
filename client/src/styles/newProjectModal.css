@@ -1,0 +1,123 @@
+#modal-box {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+#modal-context {
+  background-color: white;
+  padding: 40px;
+  height: 470px;
+  width: 400px;
+  border-radius: 10px;
+}
+
+#typeRoom-btn {
+  height: 40px;
+  width: 120px;
+  border-radius: 5px;
+  background-color: transparent;
+  font-size: 13px;
+  border: 1px solid rgba(128, 128, 128, 0.24);
+}
+
+#typeRoom-btn:hover,
+#typeRoom-btn:focus,
+#typeRoom-btn::selection {
+  background-color: rgb(240, 230, 209);
+  border: 1px solid rgb(130, 116, 86);
+}
+
+#typeRoom-btns-box {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#createProject-btn {
+  height: 40px;
+  background-color: black;
+  color: white;
+  width: 120px;
+  border: none;
+  border-radius: 5px;
+  margin-top: 20px;
+  margin-left: 280px;
+}
+
+#createProject-btn:hover {
+  cursor: pointer;
+}
+
+#modal-context-header-h {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+#modal-context-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+#modal-context-header-closeBtn {
+  border: none;
+  background-color: transparent;
+}
+
+#modal-context-header-closeBtn:hover {
+  cursor: pointer;
+}
+
+#newProject-name {
+  width: 100%;
+  border-radius: 5px;
+  height: 40px;
+  border: 1px solid rgba(128, 128, 128, 0.24);
+  box-sizing: border-box;
+  margin-top: 15px;
+  margin-bottom: 30px;
+  padding: 15px;
+  box-sizing: border-box;
+}
+
+.newProject-p {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+#newProject-p {
+  font-size: 12px;
+  font-weight: 300;
+  margin-top: 10px;
+  margin-bottom: 15px;
+}
+
+@media (max-width: 640px) {
+  #modal-context {
+    width: 90%;
+    max-width: 480px;
+    height: auto;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 25px;
+  }
+
+  #typeRoom-btn {
+    width: 45%;
+  }
+
+  #createProject-btn {
+    display: block;
+    margin-left: auto;
+  }
+}

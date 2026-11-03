@@ -1,0 +1,88 @@
+#homePage-box {
+  background-color: rgb(248, 246, 242);
+  height: 100vh;
+}
+
+#homePage-main {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  height: 600px;
+}
+
+#homePage-main-img img {
+  height: 600px;
+}
+
+#homePage-main-txt {
+  padding: 80px 140px 30px 140px;
+}
+
+#homePage-main-txt h1 {
+  font-size: 70px;
+  letter-spacing: 3px;
+}
+
+#homePage-main-txt p {
+  line-height: 25px;
+}
+
+#homePage-main-txt button {
+  background-color: black;
+  width: 120px;
+  height: 40px;
+  color: white;
+  font-size: 12px;
+  font-weight: 300;
+  border: none;
+  border-radius: 5px;
+  margin-top: 25px;
+  margin-bottom: 20px;
+}
+
+#homePage-main-txt button:hover {
+  cursor: pointer;
+}
+
+#homePage-main-txt a {
+  font-size: 12px;
+  text-decoration: none;
+  color: black;
+}
+
+@media (max-width: 1024px) {
+  #homePage-box {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  #homePage-main {
+    flex-direction: column-reverse;
+    height: auto;
+  }
+
+  #homePage-main-img img {
+    height: auto;
+    width: 100%;
+    display: block;
+  }
+
+  #homePage-main-txt {
+    padding: 40px 40px 30px 40px;
+  }
+
+  #homePage-main-txt h1 {
+    font-size: 50px;
+  }
+}
+
+@media (max-width: 640px) {
+  #homePage-main-txt {
+    padding: 30px 20px;
+  }
+
+  #homePage-main-txt h1 {
+    font-size: 38px;
+    letter-spacing: 2px;
+  }
+}

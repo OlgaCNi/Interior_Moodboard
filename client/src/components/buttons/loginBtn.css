@@ -1,0 +1,14 @@
+#login-btn {
+  display: block;
+  width: 100px;
+  height: 40px;
+  background-color: rgb(248, 246, 242);
+  color: black;
+  border: none;
+  text-align: center;
+  line-height: 40px;
+}
+
+#login-btn:hover {
+  cursor: pointer;
+}
