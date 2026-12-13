@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_URL = 'http://localhost:3000/api/projects';
+const API_URL = `${import.meta.env.VITE_API_URL}/api/projects`;
 
 export async function createNewProject(formData, token) {
   const response = await axios.post(API_URL, formData, {

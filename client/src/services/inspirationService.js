@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_URL = 'http://localhost:3000/api/inspiration';
+const API_URL = `${import.meta.env.VITE_API_URL}/api/inspiration`;
 
 export async function getInspirationImages(token) {
   const response = await axios.get(API_URL, {

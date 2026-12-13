@@ -10,7 +10,7 @@ import inspirationRoutes from "./routes/inspirationRoutes.js";
 
 const app = express();
 
-app.use(cors());
+app.use(cors({ origin: process.env.CLIENT_URL || true }));
 app.use(express.json({ limit: "25mb" }));
 
 app.use("/api/auth", authRoutes);

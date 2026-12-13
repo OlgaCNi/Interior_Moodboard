@@ -1,7 +1,7 @@
 import axios from 'axios';
 
-const API_URL = 'http://localhost:3000/api/projects';
-const PRODUCTS_URL = 'http://localhost:3000/api/products';
+const API_URL = `${import.meta.env.VITE_API_URL}/api/projects`;
+const PRODUCTS_URL = `${import.meta.env.VITE_API_URL}/api/products`;
 
 export async function getAllProducts(projectId, token) {
   const response = await axios.get(`${API_URL}/${projectId}/products`, {

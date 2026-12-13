@@ -1,7 +1,7 @@
 import axios from 'axios';
 
-const API_URL = 'http://localhost:3000/api/projects';
-const ITEM_URL = 'http://localhost:3000/api/moodboard';
+const API_URL = `${import.meta.env.VITE_API_URL}/api/projects`;
+const ITEM_URL = `${import.meta.env.VITE_API_URL}/api/moodboard`;
 
 export async function getAllMoodboardItems(projectId, token) {
   const response = await axios.get(`${API_URL}/${projectId}/moodboard`, {
