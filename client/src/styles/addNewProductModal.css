@@ -116,6 +116,11 @@
   cursor: pointer;
 }
 
+#newProduct-error {
+  color: red;
+  font-weight: 500;
+}
+
 @media (max-width: 1024px) {
   #newProduct-modal-context {
     width: 90%;

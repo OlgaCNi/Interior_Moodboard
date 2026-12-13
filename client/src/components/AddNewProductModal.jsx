@@ -8,6 +8,15 @@ import Art from '../assets/art.png';
 import Other from '../assets/other.png';
 import { useState } from 'react';
 
+function isValidUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'http:' || url.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
 export default function AddNewProductModal({
   setNewProductModalIsOpen,
   handleCreateProduct,
@@ -18,22 +27,56 @@ export default function AddNewProductModal({
     name: '',
     brand: '',
     category: 'Furniture',
-    price: 0,
+    price: '',
     img_url: '',
     quantity: 1,
     link: '',
   });
+  const [errorMessage, setErrorMessage] = useState('');
 
   function handleSubmit(e) {
     e.preventDefault();
-    handleCreateProduct(newProductFormData);
+    const { img_url, name, brand, link } = newProductFormData;
+    const price = Number(newProductFormData.price);
+    const quantity = Number(newProductFormData.quantity);
+
+    if (!isValidUrl(img_url.trim())) {
+      return setErrorMessage('Enter a valid image URL');
+    }
+    if (!name.trim()) {
+      return setErrorMessage('Enter a product name');
+    }
+    if (!(price > 0)) {
+      return setErrorMessage('Enter a price');
+    }
+    if (!Number.isInteger(quantity) || quantity < 1) {
+      return setErrorMessage('Quantity must be at least 1');
+    }
+    if (!brand.trim()) {
+      return setErrorMessage('Enter a store or brand');
+    }
+    if (!isValidUrl(link.trim())) {
+      return setErrorMessage('Enter a valid product link');
+    }
+
+    setErrorMessage('');
+
+    handleCreateProduct({
+      ...newProductFormData,
+      name: name.trim(),
+      brand: brand.trim(),
+      img_url: img_url.trim(),
+      link: link.trim(),
+      price,
+      quantity,
+    });
   }
 
   return (
     <div id="newProduct-modal-box">
       <div id="newProduct-modal-context">
         <div id="newProduct-modal-context-header">
-          <p id="newProduct-modal-context-header-h">New Item</p>
+          <p id="newProduct-modal-context-header-h">New Product</p>
           <button
             id="newProduct-modal-context-header-closeBtn"
             type="button"
@@ -220,12 +263,16 @@ export default function AddNewProductModal({
                   value={newProductFormData.price}
                   className="product-input"
                   id="price-input"
-                  onChange={(e) =>
-                    setNewProductFormData((prev) => ({
-                      ...prev,
-                      price: e.target.value,
-                    }))
-                  }
+                  placeholder="0"
+                  onChange={(e) => {
+                    const value = e.target.value;
+                    if (/^\d*\.?\d*$/.test(value)) {
+                      setNewProductFormData((prev) => ({
+                        ...prev,
+                        price: value,
+                      }));
+                    }
+                  }}
                 />
               </div>
               <div>
@@ -250,7 +297,7 @@ export default function AddNewProductModal({
             </div>
             <div id="newProduct-inpet-columns">
               <div>
-                <label className="newProduct-p" htmlFor="price-input">
+                <label className="newProduct-p" htmlFor="brand-input">
                   Store/Brand <span className="must-star">*</span>
                 </label>
                 <input
@@ -273,7 +320,7 @@ export default function AddNewProductModal({
                 </label>
                 <input
                   id="link-input"
-                  placeholder="https//:example.com"
+                  placeholder="https://example.com"
                   type="text"
                   className="product-input"
                   value={newProductFormData.link}
@@ -286,8 +333,9 @@ export default function AddNewProductModal({
                 />
               </div>
             </div>
+            {errorMessage && <p id="newProduct-error">{errorMessage}</p>}
             <button type="submit" id="addItem-btn">
-              Add Item
+              Add Product
             </button>
           </form>
         </div>

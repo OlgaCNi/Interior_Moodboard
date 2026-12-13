@@ -102,6 +102,11 @@
   margin-bottom: 15px;
 }
 
+#newProject-error {
+  color: red;
+  font-weight: 500;
+}
+
 @media (max-width: 640px) {
   #modal-context {
     width: 90%;

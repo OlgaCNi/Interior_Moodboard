@@ -12,7 +12,7 @@ const roomTypes = [
   { id: 'diningRoom', name: 'Dining Room' },
   { id: 'entryway', name: 'Entryway' },
   { id: 'kidsRoom', name: 'Kids Room' },
-  { id: 'laundary', name: 'Laundary' },
+  { id: 'laundary', name: 'Laundry' },
   { id: 'storage', name: 'Storage' },
 ];
 
@@ -22,11 +22,26 @@ export default function NewProjectModal({
 }) {
   const [selectedRoomType, setSelectedRoomType] = useState(null);
   const [projectName, setProjectName] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
+    setErrorMessage('');
+    if (!projectName.trim()) {
+      return setErrorMessage('Enter a project name');
+    }
+    if (!selectedRoomType) {
+      return setErrorMessage('C=Choose a room type');
+    }
+    try {
+      await handleCreateProject({
+        roomName: projectName.trim(),
+        roomType: selectedRoomType,
+      });
+    } catch (error) {
+      setErrorMessage(error.message);
+    }
     console.log('selectedRoomType:', selectedRoomType);
-    setNewProjestModalIsOpen(false);
     handleCreateProject({ roomName: projectName, roomType: selectedRoomType });
   }
 
@@ -72,8 +87,9 @@ export default function NewProjectModal({
               </button>
             ))}
           </div>
+          {errorMessage && <p id="newProject-error">{errorMessage}</p>}
           <button type="submit" id="createProject-btn">
-            Creat Project
+            Create Project
           </button>
         </form>
       </div>

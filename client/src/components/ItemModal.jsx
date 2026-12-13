@@ -28,7 +28,7 @@ export default function ItemModal({
 
   function handleSubmit(e) {
     e.preventDefault();
-    onSave(productFormData);
+    onSave({ ...productFormData, price: Number(productFormData.price) });
   }
 
   return (
@@ -222,12 +222,15 @@ export default function ItemModal({
                   value={productFormData.price}
                   className="product-input"
                   id="price-input"
-                  onChange={(e) =>
-                    setProductFormData((prev) => ({
-                      ...prev,
-                      price: Number(e.target.value),
-                    }))
-                  }
+                  onChange={(e) => {
+                    const value = e.target.value;
+                    if (/^\d*\.?\d*$/.test(value)) {
+                      setProductFormData((prev) => ({
+                        ...prev,
+                        price: value,
+                      }));
+                    }
+                  }}
                 />
               </div>
               <div>
@@ -252,7 +255,7 @@ export default function ItemModal({
             </div>
             <div id="item-inpet-columns">
               <div>
-                <label className="item-p" htmlFor="price-input">
+                <label className="item-p" htmlFor="brand-input">
                   Store/Brand <span className="must-star">*</span>
                 </label>
                 <input
@@ -275,7 +278,7 @@ export default function ItemModal({
                 </label>
                 <input
                   id="link-input"
-                  placeholder="https//:example.com"
+                  placeholder="https://example.com"
                   type="text"
                   className="product-input"
                   value={productFormData.link}

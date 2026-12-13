@@ -157,6 +157,7 @@ export default function ProjectBoardPage() {
       setProducts((prev) =>
         prev.map((p) => (p.id === updated.id ? updated : p))
       );
+      setSelectedProduct(updated);
       setItemModalIsOpen(false);
     } catch (error) {
       console.error(error.response?.data?.error || 'Failed to update item');
@@ -167,6 +168,11 @@ export default function ProjectBoardPage() {
     try {
       const deleted = await deleteProduct(productId, token);
       setProducts((prev) => prev.filter((p) => p.id !== deleted.id));
+      setSelectedProduct({});
+      setSelectedMoodboardItemId(null);
+      setMoodboardItems((prev) =>
+        prev.filter((item) => item.product_id !== deleted.id)
+      );
       setItemModalIsOpen(false);
     } catch (error) {
       console.error(error.response?.data?.error || 'Failed to delete item');
@@ -177,6 +183,7 @@ export default function ProjectBoardPage() {
     try {
       const newItem = await createMoodboardItem(id, productId, token);
       setMoodboardItems((prev) => [...prev, newItem]);
+      setSelectedMoodboardItemId(newItem.id);
     } catch (error) {
       console.error(error.response?.data?.error || 'Failed to create item');
     }
@@ -199,18 +206,28 @@ export default function ProjectBoardPage() {
     }
   }
 
-  async function handleRemoveFromBoard() {
+  async function removeItem(itemId) {
     try {
-      const itemToRemove = await removeMoodboardItem(
-        selectedMoodboardItemId,
-        token
-      );
+      const removed = await removeMoodboardItem(itemId, token);
       setMoodboardItems((prev) =>
-        prev.filter((item) => item.id !== itemToRemove.id)
+        prev.filter((item) => item.id !== removed.id)
       );
+      if (itemId === selectedMoodboardItemId) setSelectedMoodboardItemId(null);
     } catch (error) {
       console.error(error.response?.data?.error || 'Failed to remove item');
     }
+  }
+
+  function handleRemoveSelected() {
+    if (selectedMoodboardItemId) removeItem(selectedMoodboardItemId);
+  }
+
+  function handleDecreaseQuantity() {
+    const items = moodboardItems.filter(
+      (item) => item.product_id === selectedProduct.id
+    );
+    const last = items[items.length - 1];
+    if (last) removeItem(last.id);
   }
 
   async function handleResizeStop(itemId, width, height, position) {
@@ -276,7 +293,9 @@ export default function ProjectBoardPage() {
 
   async function handleSaveAsImage() {
     try {
-      const canvasElement = await html2canvas(canvasRef.current);
+      const canvasElement = await html2canvas(canvasRef.current, {
+        useCORS: true,
+      });
       const image = canvasElement.toDataURL('image/png');
 
       const link = document.createElement('a');
@@ -489,6 +508,7 @@ export default function ProjectBoardPage() {
                         className="product-box"
                         onClick={() => {
                           setSelectedProduct(product);
+                          setSelectedMoodboardItemId(null);
                         }}
                       >
                         <div
@@ -525,7 +545,7 @@ export default function ProjectBoardPage() {
                     type="button"
                     onClick={() => setNewProductModalIsOpen(true)}
                   >
-                    + Add item
+                    + Add Product
                   </button>
                 </div>
               </div>
@@ -540,6 +560,7 @@ export default function ProjectBoardPage() {
 
               return (
                 <Rnd
+                  bounds="parent"
                   key={item.id}
                   position={{ x: item.x_position, y: item.y_position }}
                   size={{ width: item.width, height: item.height }}
@@ -589,7 +610,8 @@ export default function ProjectBoardPage() {
                     <button
                       type="button"
                       className="projectBoardPage-rightSidebar-input-number-btn projectBoardPage-rightSidebar-input-number-btn1"
-                      onClick={handleRemoveFromBoard}
+                      onClick={handleDecreaseQuantity}
+                      disabled={selectedProductCount === 0}
                     >
                       -
                     </button>
@@ -673,6 +695,7 @@ export default function ProjectBoardPage() {
                       type="button"
                       className="projectBoardPage-rightSidebar-input-number-btn projectBoardPage-rightSidebar-input-arrow-btn1"
                       onClick={() => handleLayerChange('up')}
+                      disabled={!selectedItem}
                     >
                       &#8593;
                     </button>
@@ -680,6 +703,7 @@ export default function ProjectBoardPage() {
                       type="button"
                       className="projectBoardPage-rightSidebar-input-number-btn projectBoardPage-rightSidebar-input-arrow-btn2"
                       onClick={() => handleLayerChange('down')}
+                      disabled={!selectedItem}
                     >
                       &#8595;
                     </button>
@@ -712,7 +736,8 @@ export default function ProjectBoardPage() {
                   <button
                     type="button"
                     id="projectBoardPage-rightSidebar-remove-btn"
-                    onClick={handleRemoveFromBoard}
+                    onClick={handleRemoveSelected}
+                    disabled={!selectedMoodboardItemId}
                   >
                     {' '}
                     <div id="projectBoardPage-rightSidebar-remove-btn-img"></div>

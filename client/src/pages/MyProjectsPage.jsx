@@ -55,6 +55,10 @@ export default function MyProjectsPage() {
       setNewProjestModalIsOpen(false);
     } catch (error) {
       console.error(error.response?.data?.error || 'Failed to create project');
+      throw new Error(
+        error.response?.data?.error || 'Failed to create project',
+        { cause: error }
+      );
     }
   }
 
