@@ -7,15 +7,15 @@ import {
   deleteProjectForever,
 } from "../repositories/projectRepository.js";
 import { ValidationError } from "../utils/errors.js";
+import parseId from "../utils/parseId.js";
+import handleError from "../utils/handleError.js";
 
 export async function create(req, res) {
   try {
     const result = await createNewProject(req.body, req.userId);
     res.status(201).json(result);
   } catch (error) {
-    const status = error.statusCode || 500;
-    console.error(error);
-    res.status(status).json({ error: error.message });
+    handleError(res, error);
   }
 }
 
@@ -36,9 +36,7 @@ export async function getAllProjects(req, res) {
     const projects = await findProjectsByUserId(req.userId);
     res.status(200).json(projects.map(addBudget));
   } catch (error) {
-    const status = error.statusCode || 500;
-    console.error(error);
-    res.status(status).json({ error: error.message });
+    handleError(res, error);
   }
 }
 
@@ -47,15 +45,13 @@ export async function getTrashedProjects(req, res) {
     const projects = await findTrashedProjectsByUserId(req.userId);
     res.status(200).json(projects.map(addBudget));
   } catch (error) {
-    const status = error.statusCode || 500;
-    console.error(error);
-    res.status(status).json({ error: error.message });
+    handleError(res, error);
   }
 }
 
 export async function getOneProject(req, res) {
   try {
-    const id = Number(req.params.id);
+    const id = parseId(req.params.id);
     const project = await findProjectById(id);
     if (!project) {
       return res.status(404).json({ error: "Project not found" });
@@ -68,15 +64,13 @@ export async function getOneProject(req, res) {
     }
     res.status(200).json(project);
   } catch (error) {
-    const status = error.statusCode || 500;
-    console.error(error);
-    res.status(status).json({ error: error.message });
+    handleError(res, error);
   }
 }
 
 export async function renameProject(req, res) {
   try {
-    const id = Number(req.params.id);
+    const id = parseId(req.params.id);
     const name = typeof req.body.name === "string" ? req.body.name.trim() : "";
     if (!name) {
       throw new ValidationError("Project name is required");
@@ -91,16 +85,13 @@ export async function renameProject(req, res) {
     const updated = await updateProject(id, { name });
     res.status(200).json(updated);
   } catch (error) {
-    const status = error.statusCode || 500;
-    console.error(error);
-    res.status(status).json({ error: error.message });
+    handleError(res, error);
   }
 }
 
-// Restore: takes the project out of Trash (deleted_at = null)
 export async function restoreProject(req, res) {
   try {
-    const id = Number(req.params.id);
+    const id = parseId(req.params.id);
     const project = await findProjectById(id);
     if (!project || !project.deleted_at) {
       return res.status(404).json({ error: "Project not found" });
@@ -111,16 +102,13 @@ export async function restoreProject(req, res) {
     await updateProject(id, { deleted_at: null });
     res.status(204).send();
   } catch (error) {
-    const status = error.statusCode || 500;
-    console.error(error);
-    res.status(status).json({ error: error.message });
+    handleError(res, error);
   }
 }
 
-// Permanent delete: only projects already in Trash can be removed from the DB
 export async function deleteProjectPermanently(req, res) {
   try {
-    const id = Number(req.params.id);
+    const id = parseId(req.params.id);
     const project = await findProjectById(id);
     if (!project || !project.deleted_at) {
       return res.status(404).json({ error: "Project not found" });
@@ -131,16 +119,13 @@ export async function deleteProjectPermanently(req, res) {
     await deleteProjectForever(id);
     res.status(204).send();
   } catch (error) {
-    const status = error.statusCode || 500;
-    console.error(error);
-    res.status(status).json({ error: error.message });
+    handleError(res, error);
   }
 }
 
-// Soft delete: the project moves to Trash, nothing is removed from the DB
 export async function trashProject(req, res) {
   try {
-    const id = Number(req.params.id);
+    const id = parseId(req.params.id);
     const project = await findProjectById(id);
     if (!project || project.deleted_at) {
       return res.status(404).json({ error: "Project not found" });
@@ -151,8 +136,6 @@ export async function trashProject(req, res) {
     await updateProject(id, { deleted_at: new Date() });
     res.status(204).send();
   } catch (error) {
-    const status = error.statusCode || 500;
-    console.error(error);
-    res.status(status).json({ error: error.message });
+    handleError(res, error);
   }
 }

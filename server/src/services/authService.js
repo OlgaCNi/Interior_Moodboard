@@ -11,7 +11,10 @@ export async function registerUser(
   data,
   deps = { createUser, findUserByEmail },
 ) {
-  const { name, email, password } = data;
+  const { name, password } = data;
+  const email = String(data.email ?? "")
+    .trim()
+    .toLowerCase();
   if (!name) {
     throw new ValidationError("Name is required");
   }
@@ -48,7 +51,10 @@ export async function registerUser(
 }
 
 export async function loginUser(data, deps = { findUserByEmail, bcrypt }) {
-  const { email, password } = data;
+  const { password } = data;
+  const email = String(data.email ?? "")
+    .trim()
+    .toLowerCase();
   if (!email || !password) {
     throw new ValidationError("Email and password are required");
   }

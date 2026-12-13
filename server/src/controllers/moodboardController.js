@@ -6,10 +6,13 @@ import {
   removeMoodboardItem,
 } from "../repositories/moodboardRepository.js";
 import { findProjectById } from "../repositories/projectRepository.js";
+import { findProductById } from "../repositories/productRepository.js";
+import parseId from "../utils/parseId.js";
+import handleError from "../utils/handleError.js";
 
 export async function getAllItems(req, res) {
   try {
-    const projectId = Number(req.params.id);
+    const projectId = parseId(req.params.id);
     const project = await findProjectById(projectId);
     if (!project) {
       return res.status(404).json({ error: "Project not found" });
@@ -21,15 +24,13 @@ export async function getAllItems(req, res) {
     const items = await findAllItemsByProjectId(projectId);
     res.status(200).json(items);
   } catch (error) {
-    const status = error.statusCode || 500;
-    console.error(error);
-    res.status(status).json({ error: error.message });
+    handleError(res, error);
   }
 }
 
 export async function create(req, res) {
   try {
-    const projectId = Number(req.params.id);
+    const projectId = parseId(req.params.id);
     const project = await findProjectById(projectId);
     if (!project) {
       return res.status(404).json({ error: "Project not found" });
@@ -38,9 +39,15 @@ export async function create(req, res) {
       return res.status(403).json({ error: "Access denied" });
     }
 
+    const productId = parseId(req.body.product_id, "product_id");
+    const product = await findProductById(productId);
+    if (!product || product.project_id !== projectId) {
+      return res.status(404).json({ error: "Product not found" });
+    }
+
     const result = await createMoodboardItem({
       project_id: projectId,
-      product_id: req.body.product_id,
+      product_id: productId,
       height: 100,
       width: 100,
       x_position: 100,
@@ -49,15 +56,13 @@ export async function create(req, res) {
     });
     res.status(201).json(result);
   } catch (error) {
-    const status = error.statusCode || 500;
-    console.error(error);
-    res.status(status).json({ error: error.message });
+    handleError(res, error);
   }
 }
 
 export async function update(req, res) {
   try {
-    const itemId = Number(req.params.itemId);
+    const itemId = parseId(req.params.itemId);
     const item = await findItemById(itemId);
     if (!item) {
       return res.status(404).json({ error: "Item not found" });
@@ -81,15 +86,13 @@ export async function update(req, res) {
     });
     res.status(200).json(result);
   } catch (error) {
-    const status = error.statusCode || 500;
-    console.error(error);
-    res.status(status).json({ error: error.message });
+    handleError(res, error);
   }
 }
 
 export async function remove(req, res) {
   try {
-    const itemId = Number(req.params.itemId);
+    const itemId = parseId(req.params.itemId);
     const item = await findItemById(itemId);
     if (!item) {
       return res.status(404).json({ error: "Item not found" });
@@ -106,8 +109,6 @@ export async function remove(req, res) {
     const result = await removeMoodboardItem(itemId);
     res.status(200).json(result);
   } catch (error) {
-    const status = error.statusCode || 500;
-    console.error(error);
-    res.status(status).json({ error: error.message });
+    handleError(res, error);
   }
 }
