@@ -8,6 +8,7 @@ import MyProjectsPage from './pages/MyProjectsPage.jsx';
 import ProjectBoardPage from './pages/ProjectBoardPage.jsx';
 import TrashPage from './pages/TrashPage.jsx';
 import InspirationPage from './pages/InspirationPage.jsx';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
 
 function App() {
   return (
@@ -17,10 +18,12 @@ function App() {
         <Route path="/home" element={<HomePage />} />
         <Route path="/signup" element={<SignupPage />} />
         <Route path="/login" element={<LoginPage />} />
-        <Route path="/myprojects" element={<MyProjectsPage />} />
-        <Route path="/trash" element={<TrashPage />} />
-        <Route path="/inspiration" element={<InspirationPage />} />
-        <Route path="/projects/:id" element={<ProjectBoardPage />} />
+        <Route element={<ProtectedRoute />}>
+          <Route path="/myprojects" element={<MyProjectsPage />} />
+          <Route path="/trash" element={<TrashPage />} />
+          <Route path="/inspiration" element={<InspirationPage />} />
+          <Route path="/projects/:id" element={<ProjectBoardPage />} />
+        </Route>
       </Route>
     </Routes>
   );
