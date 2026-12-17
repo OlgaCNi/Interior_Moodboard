@@ -31,7 +31,7 @@ export default function NewProjectModal({
       return setErrorMessage('Enter a project name');
     }
     if (!selectedRoomType) {
-      return setErrorMessage('C=Choose a room type');
+      return setErrorMessage('Choose a room type');
     }
     try {
       await handleCreateProject({
@@ -41,8 +41,6 @@ export default function NewProjectModal({
     } catch (error) {
       setErrorMessage(error.message);
     }
-    console.log('selectedRoomType:', selectedRoomType);
-    handleCreateProject({ roomName: projectName, roomType: selectedRoomType });
   }
 
   return (
