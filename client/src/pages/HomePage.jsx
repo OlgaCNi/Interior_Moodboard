@@ -36,7 +36,6 @@ export default function HomePage() {
             Start creating
           </button>
           <br />
-          <Link>See how it works →</Link>
         </div>
         <div id="homePage-main-img">
           <img src={HomePageImg} alt="Home-page-image" />

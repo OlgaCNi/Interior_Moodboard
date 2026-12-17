@@ -1,6 +1,6 @@
 #homePage-box {
   background-color: rgb(248, 246, 242);
-  height: 100vh;
+  min-height: 100vh;
 }
 
 #homePage-main {
