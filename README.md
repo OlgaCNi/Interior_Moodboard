@@ -10,6 +10,8 @@
 
 A full-stack interior design application that allows users to create interactive moodboards using real furniture, lighting, decor, and other interior products.
 
+**Live demo:** https://interior-moodboard.vercel.app (the free server sleeps when idle, so the first request can take about a minute).
+
 ## Key Features
 
 - **Authentication:** user registration and login with JWT-based authentication.
@@ -19,7 +21,7 @@ A full-stack interior design application that allows users to create interactive
 - **Interactive canvas:** drag, resize, and reorder layers of products on a free-form board.
 - **Persistent canvas state:** item positions, dimensions, and layer order are saved in the database.
 - **Budget tracking:** real-time budget calculation based on products placed on the moodboard.
-- **PNG export:** save the fiМnished moodboard as an image.
+- **PNG export:** save the finished moodboard as an image.
 - **Inspiration gallery:** a personal masonry gallery, with images added by link or upload.
 
 ## Technical Highlights
@@ -67,9 +69,17 @@ npx prisma generate
 npm run dev
 ```
 
-Runs on http://localhost:3000 (health check: `/api/health`).
+Runs on http://localhost:3000.
 
 ### 2. Client
+
+Create `client/.env.local`:
+
+```
+VITE_API_URL=http://localhost:3000
+```
+
+Then:
 
 ```
 cd client
@@ -78,6 +88,10 @@ npm run dev
 ```
 
 Runs on http://localhost:5173.
+
+## Deployment
+
+Neon (PostgreSQL), Render (server) and Vercel (client). Server env vars: `DATABASE_URL`, `JWT_SECRET`, `REMOVE_BG_API_KEY`, `CLIENT_URL` (client origin for CORS). Client env var: `VITE_API_URL` (server origin). Details in [PROJECT.md](PROJECT.md).
 
 ## Project structure
 

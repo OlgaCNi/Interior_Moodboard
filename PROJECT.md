@@ -102,6 +102,16 @@ Frontend routes: `/home`, `/signup`, `/login`, `/myprojects`, `/trash`, `/inspir
 - **Category filter:** the left sidebar filters products by category (case-insensitive match against `product.category`).
 - **Save button** in the board header exports the canvas to a PNG with html2canvas. Images from external domains may fail because of CORS; `img_no_bg` (base64) works.
 
+## Deployment
+
+- **DB:** Neon (PostgreSQL, Frankfurt). `server/neon.ts` and `.neon` come from `neon init`; `server/.env` `DATABASE_URL` points to Neon, so local dev uses the same DB as production.
+- **Server:** Render Web Service (Frankfurt, free plan), Root Directory `server`. Build: `npm install && npx prisma generate && npx prisma migrate deploy`. Start: `npm start`. URL: `https://interior-moodboard.onrender.com`. Free plan sleeps after 15 min idle (first request ~50s).
+- **Client:** Vercel (Vite), Root Directory `client`. `client/vercel.json` rewrites all routes to `index.html` (SPA). URL: `https://interior-moodboard.vercel.app`.
+- **Env vars:**
+  - Render: `DATABASE_URL`, `JWT_SECRET`, `REMOVE_BG_API_KEY`, `CLIENT_URL` (origin only: no path, no trailing slash; CORS allows only this origin, open if unset).
+  - Vercel: `VITE_API_URL` (server origin, no `/api`). It is inlined at build time, so changing it needs a redeploy. Local value lives in `client/.env.local`.
+- Pushing to `main` redeploys both automatically. Schema changes: commit the migration; Render applies it via `migrate deploy`.
+
 ## Running the project
 
 Requirements: Node.js, PostgreSQL (create a database first, e.g. `interior_moodboard`).
@@ -120,7 +130,7 @@ cd server
 npm install
 npx prisma migrate dev
 npx prisma generate
-npm run dev        # http://localhost:3000, health check: /api/health
+npm run dev        # http://localhost:3000
 
 cd client
 npm install
